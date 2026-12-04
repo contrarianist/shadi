@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>دعوت‌نامه فوق‌محرمانه برای شادی ✨</title>
+  <meta name="description" content="یه دعوت‌نامه رسمی (و کمی غیررسمی) برای ست کردن بهترین دیت تاریخ!" />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+  <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- Floating background blobs -->
+  <div class="bg-shapes" aria-hidden="true">
+    <span class="shape shape-1"></span>
+    <span class="shape shape-2"></span>
+    <span class="shape shape-3"></span>
+  </div>
+
+  <!-- Toast notification for meme reactions -->
+  <div id="meme-toast" class="meme-toast" role="status" aria-live="polite"></div>
+
+  <main class="app-shell">
+    <!-- Top Progress Bar -->
+    <header class="top-bar" id="top-bar">
+      <div class="badge-pill">
+        <span class="dot"></span>
+        <span>پروژه دیت با شادی</span>
+      </div>
+      <div class="progress-wrap" aria-label="پیشرفت مراحل">
+        <div class="progress-track">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+        <span class="step-counter" id="step-counter">۱ از ۶</span>
+      </div>
+    </header>
+
+    <!-- STEP 0: Intro / Achievement Unlocked + Runaway No Button -->
+    <section class="card step active" data-step="0">
+      <div class="achievement-banner">
+        <span class="trophy">🏆</span>
+        <div>
+          <div class="ach-title">دستاورد جدید باز شد!</div>
+          <div class="ach-sub">مرحله اول با موفقیت رد شد: شماره گرفته شد! 🎉</div>
+        </div>
+      </div>
+
+      <div class="sticker-box">
+        <div class="meme-sticker float-anim" id="intro-emoji">🥹👉👈</div>
+      </div>
+
+      <h1 class="title">سلام شادی خانم! ✨</h1>
+      <p class="subtitle">
+        بعد از کلی صحبت و بالاخره گرفتن شماره‌ت، وقتشه بریم مرحله بعدی!
+        <br />
+        <strong>پایه‌ای با هم بریم دیت؟</strong>
+      </p>
+
+      <div class="arena" id="runaway-arena">
+        <button class="btn btn-primary btn-yes" id="btn-yes">
+          آره صددرصد! 💖
+        </button>
+        <button class="btn btn-ghost btn-no" id="btn-no" type="button">
+          نه 😐
+        </button>
+      </div>
+
+      <p class="hint-text" id="runaway-hint">
+        (یه نکته فنی: دکمه «نه» ممکنه یکم لج‌باز باشه 😌)
+      </p>
+    </section>
+
+    <!-- STEP 1: Crush Security Question -->
+    <section class="card step" data-step="1">
+      <div class="step-tag">سوال امنیتی مرحله ۱ 🕵️‍♂️</div>
+      <div class="sticker-box small">
+        <div class="meme-sticker" id="crush-emoji">🤨✨</div>
+      </div>
+      <h2 class="title">راستشو بگو... کراشت کیه؟</h2>
+      <p class="subtitle">سیستم مجهز به دروغ‌سنج نسل جدیده، حواست باشه!</p>
+
+      <div class="options-grid" id="crush-options">
+        <button class="option-card" data-value="پسر خوش‌تیپ رباط کریم 😎">
+          <span class="opt-icon">😎</span>
+          <span class="opt-text">
+            <strong>یه پسر خوش‌تیپ از رباط کریم</strong>
+            <small>همون که خیلی باحاله</small>
+          </span>
+        </button>
+
+        <button class="option-card" data-value="اونی که این سایتو برام ساخته 💻✨">
+          <span class="opt-icon">💻</span>
+          <span class="opt-text">
+            <strong>اونی که این سایتو برام ساخته</strong>
+            <small>چون خلاقیتش بالاست و کلی ذوق کرده</small>
+          </span>
+        </button>
+
+        <button class="option-card" data-value="دانشجوی کرج که حواسش پیش تهرانه 🎓">
+          <span class="opt-icon">🎓</span>
+          <span class="opt-text">
+            <strong>دانشجوی کرج که دلش پیش تهرانه</strong>
+            <small>فاصله براش مهم نیست</small>
+          </span>
+        </button>
+
+        <button class="option-card trap-option" data-trap="true" data-value="هیچ‌کس">
+          <span class="opt-icon">🗿</span>
+          <span class="opt-text">
+            <strong>هیچ‌کس! من فقط درس می‌خونم</strong>
+            <small>اصلا هم دروغ نیست...</small>
+          </span>
+        </button>
+      </div>
+
+      <div class="nav-row">
+        <button class="btn btn-secondary btn-prev" type="button">قبلی</button>
+        <button class="btn btn-primary btn-next" id="next-1" type="button" disabled>ادامه ←</button>
+      </div>
+    </section>
+
+    <!-- STEP 2: Love / Vibe Meter -->
+    <section class="card step" data-step="2">
+      <div class="step-tag">تست وایب‌سنجی 📊</div>
+      <div class="sticker-box small">
+        <div class="meme-sticker" id="meter-emoji">😍</div>
+      </div>
+      <h2 class="title">چقدر دوسم داری / وایبمون چطوره؟</h2>
+      <p class="subtitle">اسلایدر رو بکش و نمره واقعی بده (بدون تعارف!)</p>
+
+      <div class="meter-box">
+        <div class="meter-value-wrap">
+          <span class="meter-number" id="love-value">100</span><span class="meter-percent">%</span>
+        </div>
+        <div class="meter-caption" id="love-caption">وایبمون از الان رو به آسمونه! 🚀</div>
+
+        <input
+          type="range"
+          id="love-slider"
+          min="0"
+          max="120"
+          value="100"
+          class="love-slider"
+          aria-label="درصد علاقه"
+        />
+        <div class="slider-labels">
+          <span>۰٪ (ممنوع 🚫)</span>
+          <span>۵۰٪</span>
+          <span>۱۰۰٪</span>
+          <span>۱۲۰٪ 🔥</span>
+        </div>
+      </div>
+
+      <div class="nav-row">
+        <button class="btn btn-secondary btn-prev" type="button">قبلی</button>
+        <button class="btn btn-primary btn-next" type="button">تایید و ادامه ←</button>
+      </div>
+    </section>
+
+    <!-- STEP 3: Geography / Location Picker -->
+    <section class="card step" data-step="3">
+      <div class="step-tag">مثلث برمودای جغرافیایی 🗺️</div>
+      <h2 class="title">کجا همدیگه رو ببینیم؟</h2>
+      <p class="subtitle">
+        من <strong>رباط کریم</strong> (دانشگاه <strong>کرج</strong>)، تو <strong>اسلامشهر</strong> (دانشگاه <strong>تهران</strong>)...
+        ولی برای دیدن تو حتی ترافیک جاده ساوه هم بهونه نیست! 🚗💨
+      </p>
+
+      <div class="options-grid" id="location-options">
+        <button class="option-card" data-value="تهران (یه کافه دنج نزدیک دانشگاهت ☕)">
+          <span class="opt-icon">☕</span>
+          <span class="opt-text">
+            <strong>تهران، نزدیک دانشگاهت</strong>
+            <small>کلاس تموم شه مستقیم بریم کافه و ریلکس کنیم</small>
+          </span>
+        </button>
+
+        <button class="option-card" data-value="اسلامشهر / رباط کریم (لوکیشن همسایگی 🏡)">
+          <span class="opt-icon">🏡</span>
+          <span class="opt-text">
+            <strong>همین طرفا (اسلامشهر / رباط کریم)</strong>
+            <small>نزدیک، سریع و بدون اعصاب‌خوردی ترافیک</small>
+          </span>
+        </button>
+
+        <button class="option-card" data-value="یه لوکیشن باحال توی تهران (پارک/کافه‌گردی 🌳)">
+          <span class="opt-icon">🌳</span>
+          <span class="opt-text">
+            <strong>یه جای باحال و خوش‌وایب توی تهران</strong>
+            <small>پیاده‌روی، عکس، خنده و هوای خوب</small>
+          </span>
+        </button>
+
+        <button class="option-card" data-value="هر جا شادی بگه! 👑">
+          <span class="opt-icon">👑</span>
+          <span class="opt-text">
+            <strong>پیشنهاد خودم (پایین می‌نویسم)</strong>
+            <small>شما دستور بده، بقیه‌ش با من!</small>
+          </span>
+        </button>
+      </div>
+
+      <div class="custom-input-wrap">
+        <input
+          type="text"
+          id="custom-location"
+          class="text-input"
+          placeholder="اگه محله یا کافه خاصی مد نظرته اینجا بنویس (اختیاری)..."
+        />
+      </div>
+
+      <div class="nav-row">
+        <button class="btn btn-secondary btn-prev" type="button">قبلی</button>
+        <button class="btn btn-primary btn-next" id="next-3" type="button" disabled>ادامه ←</button>
+      </div>
+    </section>
+
+    <!-- STEP 4: Vibe / Activity Picker -->
+    <section class="card step" data-step="4">
+      <div class="step-tag">سناریوی دیت 🎬</div>
+      <h2 class="title">چه کاری بکنیم بیشتر خوش می‌گذره؟</h2>
+      <p class="subtitle">می‌تونی هر مدلی که بیشتر بهت حال میده رو انتخاب کنی:</p>
+
+      <div class="options-grid" id="vibe-options">
+        <button class="option-card" data-value="کافه، قهوه و کلی حرف و غیبت ☕🗣️">
+          <span class="opt-icon">☕</span>
+          <span class="opt-text">
+            <strong>کافه + قهوه + کلی حرف</strong>
+            <small>کلاسیک، امن و بهترین راه برای بیشتر آشنا شدن</small>
+          </span>
+        </button>
+
+        <button class="option-card" data-value="شکم‌گردی و شام/فست‌فود 🍕🍟">
+          <span class="opt-icon">🍕</span>
+          <span class="opt-text">
+            <strong>شکم‌گردی و غذای خوشمزه</strong>
+            <small>چون علم ثابت کرده راه قلب از معده می‌گذره</small>
+          </span>
+        </button>
+
+        <button class="option-card" data-value="پیاده‌روی + بستنی و وایب فیلم‌های ایندی 🍦🚶‍♀️">
+          <span class="opt-icon">🍦</span>
+          <span class="opt-text">
+            <strong>پیاده‌روی + بستنی/اسنک</strong>
+            <small>وایب فیلم‌های رمانتیک بدون حس رسمی بودن</small>
+          </span>
+        </button>
+
+        <button class="option-card" data-value="سورپرایز! (می‌سپرم به خودت 🎲✨)">
+          <span class="opt-icon">🎲</span>
+          <span class="opt-text">
+            <strong>سورپرایز! خودت بچین</strong>
+            <small>ببینیم سلیقه‌ت چطوره</small>
+          </span>
+        </button>
+      </div>
+
+      <div class="nav-row">
+        <button class="btn btn-secondary btn-prev" type="button">قبلی</button>
+        <button class="btn btn-primary btn-next" id="next-4" type="button" disabled>ادامه ←</button>
+      </div>
+    </section>
+
+    <!-- STEP 5: Day, Time & Funny Contract -->
+    <section class="card step" data-step="5">
+      <div class="step-tag">تنظیم ساعت و تاریخ 📅</div>
+      <h2 class="title">کی وقتت آزاده؟</h2>
+      <p class="subtitle">روز و ساعتی که با برنامه‌ت و دانشگاهت جور درمیاد رو بزن:</p>
+
+      <div class="picker-group">
+        <label class="group-label">کدوم روز؟</label>
+        <div class="chips-wrap" id="day-chips">
+          <button class="chip" type="button" data-value="همین آخر هفته (پنجشنبه یا جمعه)">آخر هفته 🎉</button>
+          <button class="chip" type="button" data-value="وسط هفته بعد از دانشگاه">وسط هفته بعد کلاس 🎓</button>
+          <button class="chip" type="button" data-value="هر چه زودتر (فردا/پس‌فردا)">هر چه زودتر ⚡</button>
+          <button class="chip" type="button" data-value="هفته آینده">هفته آینده 🗓️</button>
+        </div>
+      </div>
+
+      <div class="picker-group">
+        <label class="group-label">چه ساعتی؟</label>
+        <div class="chips-wrap" id="time-chips">
+          <button class="chip" type="button" data-value="ظهر و بعدازظهر ☀️">ظهر / بعدازظهر ☀️</button>
+          <button class="chip" type="button" data-value="عصر و غروب (گلدن‌آور ✨)">عصر و غروب ✨</button>
+          <button class="chip" type="button" data-value="شب 🌙">شب 🌙</button>
+        </div>
+      </div>
+
+      <div class="custom-input-wrap">
+        <input
+          type="text"
+          id="custom-time-note"
+          class="text-input"
+          placeholder="روز یا ساعت دقیق‌تری توی ذهنته؟ اینجا بنویس (اختیاری)..."
+        />
+      </div>
+
+      <label class="contract-box" id="contract-box">
+        <input type="checkbox" id="contract-check" checked />
+        <span>
+          <strong>قوانین دیت را می‌پذیرم:</strong> خوش‌گذرونی اجباریه، لبخند زدن الزامی و کنسل کردن بدون عذر موجه پیگرد قانونی دارد! 😤📜
+        </span>
+      </label>
+
+      <div class="nav-row">
+        <button class="btn btn-secondary btn-prev" type="button">قبلی</button>
+        <button class="btn btn-primary" id="btn-finish" type="button" disabled>صدور بلیت دیت! 🎫</button>
+      </div>
+    </section>
+
+    <!-- STEP 6: Final Boarding Pass / Ticket -->
+    <section class="card step ticket-step" data-step="6">
+      <div class="celebrate-head">
+        <div class="big-emoji">🎉💖🎫</div>
+        <h2 class="title">ایول! دیت رسمی ست شد!</h2>
+        <p class="subtitle">بلیت VIP شما صادر شد. فقط کافیه نتیجه‌ش رو برام بفرستی تا هماهنگ کنیم!</p>
+      </div>
+
+      <div class="ticket" id="date-ticket">
+        <div class="ticket-header">
+          <span class="ticket-brand">SHADI VIP PASS</span>
+          <span class="ticket-code">#DATE-001</span>
+        </div>
+
+        <div class="ticket-route">
+          <div class="route-point">
+            <span class="route-label">مبدا ۱</span>
+            <strong>اسلامشهر</strong>
+          </div>
+          <div class="route-mid">💘 ━━━ 🚗</div>
+          <div class="route-point">
+            <span class="route-label">مبدا ۲</span>
+            <strong>رباط کریم</strong>
+          </div>
+        </div>
+
+        <div class="ticket-divider"></div>
+
+        <div class="ticket-details">
+          <div class="t-row">
+            <span class="t-key">مسافر ویژه:</span>
+            <span class="t-val">شادی ✨</span>
+          </div>
+          <div class="t-row">
+            <span class="t-key">کراش تاییدشده:</span>
+            <span class="t-val" id="sum-crush">—</span>
+          </div>
+          <div class="t-row">
+            <span class="t-key">میزان وایب:</span>
+            <span class="t-val" id="sum-love">—</span>
+          </div>
+          <div class="t-row">
+            <span class="t-key">لوکیشن:</span>
+            <span class="t-val" id="sum-location">—</span>
+          </div>
+          <div class="t-row">
+            <span class="t-key">برنامه دیت:</span>
+            <span class="t-val" id="sum-vibe">—</span>
+          </div>
+          <div class="t-row">
+            <span class="t-key">زمان پیشنهادی:</span>
+            <span class="t-val" id="sum-time">—</span>
+          </div>
+        </div>
+
+        <div class="ticket-footer">
+          <span>وضعیت: تایید شده و غیرقابل استرداد ✅</span>
+        </div>
+      </div>
+
+      <div class="share-actions">
+        <button class="btn btn-primary btn-full" id="btn-copy" type="button">
+          📋 کپی کردن بلیت و ارسال توی چت
+        </button>
+        <button class="btn btn-accent btn-full" id="btn-share" type="button">
+          💌 اشتراک‌گذاری مستقیم
+        </button>
+        <button class="btn btn-ghost btn-full" id="btn-restart" type="button">
+          🔄 می‌خوام دوباره انتخاب کنم
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
