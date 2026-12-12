@@ -2,293 +2,299 @@
 <html lang="fa" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>یه لحظه وایسا شادی 👀</title>
-  <meta name="description" content="یه دعوت‌نامه خودمونی برای ست کردن قرار با شادی" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>پرونده معرفی طرح‌های فناورانه سلامت دیجیتال | عارف اسدی</title>
   <link rel="preconnect" href="https://cdn.jsdelivr.net" />
-  <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
-
-  <div class="bg-shapes" aria-hidden="true">
-    <span class="shape shape-1"></span>
-    <span class="shape shape-2"></span>
-    <span class="shape shape-3"></span>
+  <div class="toolbar no-print">
+    <div class="toolbar-inner">
+      <span class="toolbar-title">پرونده معرفی طرح‌های فناورانه — هفته پژوهش ۱۴۰۵</span>
+      <button id="printBtn" class="btn-print" type="button">ذخیره PDF / چاپ</button>
+    </div>
   </div>
 
-  <div id="meme-toast" class="meme-toast" role="status" aria-live="polite"></div>
-
-  <!-- Floating button shown only when in ?edit=1 mode -->
-  <button id="open-editor-fab" class="editor-fab hidden" type="button">
-    ✏️ پنل ویرایش متن‌ها
-  </button>
-
-  <main class="app-shell">
-    <header class="top-bar" id="top-bar">
-      <div class="badge-pill" id="secret-badge" title="۵ بار کلیک = باز شدن پنل ویرایش">
-        <span class="dot"></span>
-        <span id="txt-top-badge"></span>
-      </div>
-      <div class="progress-wrap" aria-label="پیشرفت مراحل">
-        <div class="progress-track">
-          <div class="progress-fill" id="progress-fill"></div>
-        </div>
-        <span class="step-counter" id="step-counter">۱ از ۶</span>
+  <main class="container">
+    <!-- Header -->
+    <header class="doc-header">
+      <div class="header-kicker">جشنواره انتخاب دانشجوی پژوهشگر برگزیده دانشگاه علوم پزشکی البرز — هفته پژوهش ۱۴۰۵</div>
+      <h1>پرونده معرفی طرح‌های فناورانه سلامت دیجیتال</h1>
+      <p class="presenter">
+        <strong>ارائه‌دهنده:</strong> عارف اسدی — دانشجوی دکتری حرفه‌ای داروسازی، دانشکده داروسازی دانشگاه علوم پزشکی البرز
+      </p>
+      <div class="summary-box">
+        <strong>خلاصه وضعیت طرح‌ها:</strong>
+        این پرونده شامل معرفی مختصر چهار طرح فناورانه مصوب در حوزه سلامت دیجیتال و آموزش داروسازی است. از این میان، طرح
+        <strong>AntibioticPlay</strong> با موفقیت خاتمه یافته و دارای گواهی اتمام طرح است؛ سه طرح دیگر
+        (<strong>GeriaPharm</strong>، <strong>Pharmacochem</strong> و <strong>HamrahIV</strong>) فاز طراحی و پیاده‌سازی نرم‌افزار را پشت سر گذاشته و هم‌اکنون در حال اجرا و در مرحله ارزیابی و تکمیل پرسشنامه توسط جامعه هدف قرار دارند.
       </div>
     </header>
 
-    <!-- STEP 0 -->
-    <section class="card step active" data-step="0">
-      <div class="achievement-banner">
-        <span class="trophy">🫡</span>
+    <!-- Overview Table -->
+    <section class="overview-section">
+      <h2>مرور کلی طرح‌های فناورانه</h2>
+      <div class="table-wrap">
+        <table class="overview-table">
+          <thead>
+            <tr>
+              <th>نام سامانه / طرح</th>
+              <th>کد طرح / کد اخلاق</th>
+              <th>نقش دانشجو</th>
+              <th>وضعیت فعلی اجرا</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>۱. AntibioticPlay</strong></td>
+              <td class="ltr-cell">IR.ABZUMS.REC.1404.104</td>
+              <td>همکار دانشجویی</td>
+              <td><span class="badge badge-done">خاتمه‌یافته (گواهی اتمام ۱۴۰۴/۵/۶۰/۴۲۲۴)</span></td>
+            </tr>
+            <tr>
+              <td><strong>۲. GeriaPharm</strong></td>
+              <td>کد طرح: ۰-۰-۹۴-۸۰۹۵</td>
+              <td>همکار اصلی (پایان‌نامه)</td>
+              <td><span class="badge badge-progress">در حال اجرا — مرحله پرسشنامه (uMARS)</span></td>
+            </tr>
+            <tr>
+              <td><strong>۳. Pharmacochem</strong></td>
+              <td class="ltr-cell">IR.ABZUMS.REC.1404.212</td>
+              <td>همکار اصلی</td>
+              <td><span class="badge badge-progress">در حال اجرا — مرحله پرسشنامه (MEEGA+)</span></td>
+            </tr>
+            <tr>
+              <td><strong>۴. HamrahIV (همراه وریدی)</strong></td>
+              <td class="ltr-cell">IR.ABZUMS.REC.1404.159</td>
+              <td>همکار دانشجویی</td>
+              <td><span class="badge badge-progress">در حال اجرا — مرحله پرسشنامه (uMARS)</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Project 1: AntibioticPlay -->
+    <article class="project-card" id="antibioticplay">
+      <div class="project-header">
         <div>
-          <div class="ach-title" id="txt-ach-title"></div>
-          <div class="ach-sub" id="txt-ach-sub"></div>
+          <span class="project-num">طرح اول</span>
+          <h2>سامانه بازی آموزشی AntibioticPlay</h2>
         </div>
+        <span class="badge badge-done">خاتمه‌یافته</span>
       </div>
 
-      <div class="sticker-box">
-        <div class="meme-sticker float-anim" id="intro-emoji">👀</div>
+      <table class="meta-table">
+        <tbody>
+          <tr>
+            <th>عنوان رسمی طرح</th>
+            <td>تولید یک بازی آموزشی به منظور آموزش داروهای آنتی‌میکروبیال به دانشجویان داروسازی</td>
+          </tr>
+          <tr>
+            <th>تیم اجرایی و نشانی</th>
+            <td>
+              مجری: دکتر شعله ابراهیم‌پور | مجری دوم: دکتر مهدی محمدی | همکار: عارف اسدی
+              <br />
+              نشانی سامانه: <a href="https://antibioticplay.arshid.tech/" target="_blank" rel="noopener noreferrer" class="ltr-link">https://antibioticplay.arshid.tech/</a>
+            </td>
+          </tr>
+          <tr>
+            <th>وضعیت و مستندات</th>
+            <td>
+              خاتمه‌یافته (۱۴۰۴/۱۱/۲۵) | کد اخلاق: <span class="ltr-inline">IR.ABZUMS.REC.1404.104</span> | گواهی اتمام طرح: ۱۴۰۴/۵/۶۰/۴۲۲۴ (مورخ ۱۴۰۴/۱۲/۰۳)
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p class="project-desc">
+        <strong>بخش‌ها و نتایج کلیدی (بر اساس گزارش نهایی):</strong>
+        وب‌اپلیکیشن پیشرونده (PWA) توسعه‌یافته با Vue.js و Python Flask در سه سطح یادگیری (طبقه‌بندی پایه، دوزاژ و اشکال دارویی، کاربرد بالینی) همراه با المان‌های بازی‌وارسازی شامل امتیاز (XP)، لیگ‌های رقابتی، نشان‌ها (Badges)، تابلوی امتیازات و بازخورد فوری. در ارزشیابی روی ۶۰ دانشجوی داروسازی (پرسشنامه استاندارد MEEGA+ و داده‌های لاگ سرور)، نرخ تکمیل مراحل ۹۵٪ و میانگین نمره مرحله بالینی ۹۱.۴ از ۱۰۰ ثبت شد و تفاوت معناداری در رضایت کاربران بر اساس جنسیت (P=0.858) و سابقه بازی (P=0.404) مشاهده نشد.
+      </p>
+
+      <div class="gallery gallery-3">
+        <figure class="shot">
+          <img src="./screencapture-antibioticplay-arshid-tech-dashboard-2026-12-12-11_36_30.jpg" alt="داشبورد اصلی AntibioticPlay" loading="lazy" />
+          <figcaption>شکل ۱-۱: داشبورد و نقشه سه سطح یادگیری در AntibioticPlay</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="./screencapture-antibioticplay-arshid-tech-daily-challenge-2026-12-12-11_37_04.png" alt="چالش روزانه AntibioticPlay" loading="lazy" />
+          <figcaption>شکل ۱-۲: محیط آزمون و چالش روزانه تعاملی</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="./screencapture-antibioticplay-arshid-tech-flashcards-2026-12-12-11_36_53.png" alt="فلش‌کارت‌های هوشمند AntibioticPlay" loading="lazy" />
+          <figcaption>شکل ۱-۳: بخش مرور و فلش‌کارت‌های هوشمند آنتی‌میکروبیال</figcaption>
+        </figure>
       </div>
+    </article>
 
-      <h1 class="title" id="txt-s0-title"></h1>
-      <p class="subtitle" id="txt-s0-subtitle"></p>
-
-      <div class="arena" id="runaway-arena">
-        <button class="btn btn-primary btn-yes" id="btn-yes" type="button"></button>
-        <button class="btn btn-ghost btn-no" id="btn-no" type="button"></button>
-      </div>
-
-      <p class="hint-text" id="runaway-hint"></p>
-    </section>
-
-    <!-- STEP 1 -->
-    <section class="card step" data-step="1">
-      <div class="step-tag" id="txt-s1-tag"></div>
-      <div class="sticker-box small">
-        <div class="meme-sticker" id="crush-emoji">🤨</div>
-      </div>
-      <h2 class="title" id="txt-s1-title"></h2>
-      <p class="subtitle" id="txt-s1-subtitle"></p>
-
-      <div class="options-grid" id="crush-options"></div>
-
-      <div class="nav-row">
-        <button class="btn btn-secondary btn-prev" type="button">قبلی</button>
-        <button class="btn btn-primary btn-next" id="next-1" type="button" disabled>ادامه ←</button>
-      </div>
-    </section>
-
-    <!-- STEP 2 -->
-    <section class="card step" data-step="2">
-      <div class="step-tag" id="txt-s2-tag"></div>
-      <div class="sticker-box small">
-        <div class="meme-sticker" id="meter-emoji">😌</div>
-      </div>
-      <h2 class="title" id="txt-s2-title"></h2>
-      <p class="subtitle" id="txt-s2-subtitle"></p>
-
-      <div class="meter-box">
-        <div class="meter-value-wrap">
-          <span class="meter-number" id="love-value">۱۰۰</span><span class="meter-percent">%</span>
+    <!-- Project 2: GeriaPharm -->
+    <article class="project-card page-break" id="geriapharm">
+      <div class="project-header">
+        <div>
+          <span class="project-num">طرح دوم</span>
+          <h2>سامانه دارودرمانی سالمندان GeriaPharm</h2>
         </div>
-        <div class="meter-caption" id="love-caption"></div>
+        <span class="badge badge-progress">مرحله پرسشنامه (uMARS)</span>
+      </div>
 
-        <input
-          type="range"
-          id="love-slider"
-          min="0"
-          max="120"
-          value="100"
-          class="love-slider"
-          aria-label="درصد وایب"
-        />
-        <div class="slider-labels">
-          <span>۰٪</span>
-          <span>۵۰٪</span>
-          <span>۱۰۰٪</span>
-          <span>۱۲۰٪ 🔥</span>
+      <table class="meta-table">
+        <tbody>
+          <tr>
+            <th>عنوان رسمی طرح</th>
+            <td>طراحی و پیاده‌سازی GeriaPharm: اپلیکیشن دارودرمانی سالمندان، توسعه‌یافته برای کادر درمان (پایان‌نامه دکتری حرفه‌ای داروسازی)</td>
+          </tr>
+          <tr>
+            <th>تیم اجرایی و نشانی</th>
+            <td>
+              مجری: دکتر شعله ابراهیم‌پور | همکار اصلی: عارف اسدی | همکار اجرایی: دکتر مهدی محمدی
+              <br />
+              نشانی سامانه: <a href="https://geriapharm.arshid.tech/" target="_blank" rel="noopener noreferrer" class="ltr-link">https://geriapharm.arshid.tech/</a>
+            </td>
+          </tr>
+          <tr>
+            <th>وضعیت و شناسنامه</th>
+            <td>در حال اجرا — مرحله ارزیابی و تکمیل پرسشنامه (uMARS) | کد طرح: ۰-۰-۹۴-۸۰۹۵ | کد رهگیری: ۸۱۷۴</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p class="project-desc">
+        <strong>بخش‌های طرح (بر اساس پروپوزال مصوب):</strong>
+        وب‌اپلیکیشن پیشرونده (PWA) با قابلیت دسترسی چندپلتفرمی و حالت آفلاین محدود، مبتنی بر معیارهای AGS Beers 2023 و بومی‌سازی‌شده با اقلام دارویی موجود در بازار ایران. این سامانه شامل جستجوی هوشمند داروها، نمایش هشدارهای مرتبط (داروهای نامناسب عمومی، تداخل دارو-بیماری، داروهای نیازمند احتیاط، تداخلات دارو-دارو و تنظیم دوز کلیوی) و پنل مدیریت محتوا جهت به‌روزرسانی داده‌ها است و هم‌اکنون در مرحله ارزیابی کاربردپذیری توسط کادر درمان و دانشجویان با پرسشنامه استاندارد uMARS قرار دارد.
+      </p>
+
+      <div class="gallery gallery-3">
+        <figure class="shot">
+          <img src="./screencapture-geriapharm-arshid-tech-2026-12-12-11_30_08.jpg" alt="صفحه اصلی GeriaPharm" loading="lazy" />
+          <figcaption>شکل ۲-۱: صفحه اصلی و جستجوی هوشمند داروها در GeriaPharm</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="./screencapture-geriapharm-arshid-tech-2026-12-12-11_31_16.jpg" alt="جزئیات دارویی در GeriaPharm" loading="lazy" />
+          <figcaption>شکل ۲-۲: نمایش توصیه بالینی، جایگزین‌ها و تداخلات دارو</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="./Screenshot%202026-12-12%20113212.jpg" alt="راهنمای اصطلاحات بالینی GeriaPharm" loading="lazy" />
+          <figcaption>شکل ۲-۳: راهنمای اصطلاحات و اختصارات بالینی معیارهای بیرز</figcaption>
+        </figure>
+      </div>
+    </article>
+
+    <!-- Project 3: Pharmacochem -->
+    <article class="project-card page-break" id="pharmacochem">
+      <div class="project-header">
+        <div>
+          <span class="project-num">طرح سوم</span>
+          <h2>بازی آموزشی شیمی دارویی Pharmacochem</h2>
         </div>
+        <span class="badge badge-progress">مرحله پرسشنامه (MEEGA+)</span>
       </div>
 
-      <div class="nav-row">
-        <button class="btn btn-secondary btn-prev" type="button">قبلی</button>
-        <button class="btn btn-primary btn-next" type="button">تایید و ادامه ←</button>
+      <table class="meta-table">
+        <tbody>
+          <tr>
+            <th>عنوان رسمی طرح</th>
+            <td>طراحی و تولید بازی آموزشی جهت تدریس مباحث شیمی دارویی به دانشجویان داروسازی</td>
+          </tr>
+          <tr>
+            <th>تیم اجرایی و نشانی</th>
+            <td>
+              مجری: دکتر شیما حاج محمد ابراهیم کتابفروش | مجری دوم: دکتر شعله ابراهیم‌پور | همکار اصلی: عارف اسدی
+              <br />
+              نشانی سامانه: <a href="https://pharmacochem.arshid.tech/" target="_blank" rel="noopener noreferrer" class="ltr-link">https://pharmacochem.arshid.tech/</a>
+            </td>
+          </tr>
+          <tr>
+            <th>وضعیت و شناسنامه</th>
+            <td>در حال اجرا — مرحله ارزیابی و تکمیل پرسشنامه (MEEGA+) | کد طرح: ۰-۰-۱۰۴-۸۳۳۶ | کد اخلاق: <span class="ltr-inline">IR.ABZUMS.REC.1404.212</span></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p class="project-desc">
+        <strong>بخش‌های طرح (بر اساس پروپوزال مصوب):</strong>
+        بازی آموزشی تحت وب ریسپانسیو و تعاملی که برای آموزش مباحث شیمی دارویی در سه سطح (آنتی‌بیوتیک‌ها، استروئیدها و داروهای کولینرژیک و آدرنرژیک) طراحی شده است. این سامانه با بهره‌گیری از مکانیسم‌های بازی‌وارسازی PBL (امتیاز، نشان و تابلوی امتیازات) و سناریوهای حل مسئله شیمیایی پیاده‌سازی شده و هم‌اکنون در مرحله ارزیابی قابلیت استفاده و تجربه کاربری دانشجویان با پرسشنامه استاندارد MEEGA+ قرار دارد.
+      </p>
+
+      <div class="gallery gallery-3">
+        <figure class="shot">
+          <img src="./screencapture-pharmacochem-arshid-tech-2026-12-12-11_34_17.jpg" alt="نقشه مراحل بازی Pharmacochem" loading="lazy" />
+          <figcaption>شکل ۳-۱: نقشه اتاق‌ها و ساختار مرحله‌ای بازی آموزشی Pharmacochem</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="./Screenshot%202026-12-12%20113537.png" alt="میز کار تعاملی SAR در Pharmacochem" loading="lazy" />
+          <figcaption>شکل ۳-۲: میز کار تعاملی سنتز و تحلیل ساختار-فعالیت (SAR)</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="./Screenshot%202026-12-12%20113450.png" alt="پیش‌آزمون شیمی دارویی در Pharmacochem" loading="lazy" />
+          <figcaption>شکل ۳-۳: بخش پیش‌آزمون سنجش دانش شیمی دارویی</figcaption>
+        </figure>
       </div>
-    </section>
+    </article>
 
-    <!-- STEP 3 -->
-    <section class="card step" data-step="3">
-      <div class="step-tag" id="txt-s3-tag"></div>
-      <h2 class="title" id="txt-s3-title"></h2>
-      <p class="subtitle" id="txt-s3-subtitle"></p>
-
-      <div class="options-grid" id="location-options"></div>
-
-      <div class="custom-input-wrap">
-        <input type="text" id="custom-location" class="text-input" />
-      </div>
-
-      <div class="nav-row">
-        <button class="btn btn-secondary btn-prev" type="button">قبلی</button>
-        <button class="btn btn-primary btn-next" id="next-3" type="button" disabled>ادامه ←</button>
-      </div>
-    </section>
-
-    <!-- STEP 4 -->
-    <section class="card step" data-step="4">
-      <div class="step-tag" id="txt-s4-tag"></div>
-      <h2 class="title" id="txt-s4-title"></h2>
-      <p class="subtitle" id="txt-s4-subtitle"></p>
-
-      <div class="options-grid" id="vibe-options"></div>
-
-      <div class="nav-row">
-        <button class="btn btn-secondary btn-prev" type="button">قبلی</button>
-        <button class="btn btn-primary btn-next" id="next-4" type="button" disabled>ادامه ←</button>
-      </div>
-    </section>
-
-    <!-- STEP 5 -->
-    <section class="card step" data-step="5">
-      <div class="step-tag" id="txt-s5-tag"></div>
-      <h2 class="title" id="txt-s5-title"></h2>
-      <p class="subtitle" id="txt-s5-subtitle"></p>
-
-      <div class="picker-group">
-        <label class="group-label">کدوم روز؟</label>
-        <div class="chips-wrap" id="day-chips"></div>
-      </div>
-
-      <div class="picker-group">
-        <label class="group-label">چه ساعتی؟</label>
-        <div class="chips-wrap" id="time-chips"></div>
-      </div>
-
-      <div class="custom-input-wrap">
-        <input type="text" id="custom-time-note" class="text-input" />
-      </div>
-
-      <label class="contract-box" id="contract-box">
-        <input type="checkbox" id="contract-check" checked />
-        <span id="txt-s5-contract"></span>
-      </label>
-
-      <div class="nav-row">
-        <button class="btn btn-secondary btn-prev" type="button">قبلی</button>
-        <button class="btn btn-primary" id="btn-finish" type="button" disabled></button>
-      </div>
-    </section>
-
-    <!-- STEP 6 -->
-    <section class="card step ticket-step" data-step="6">
-      <div class="celebrate-head">
-        <div class="big-emoji">🎉🎫</div>
-        <h2 class="title" id="txt-s6-title"></h2>
-        <p class="subtitle" id="txt-s6-subtitle"></p>
-      </div>
-
-      <div class="ticket" id="date-ticket">
-        <div class="ticket-header">
-          <span class="ticket-brand" id="txt-ticket-brand"></span>
-          <span class="ticket-code" id="txt-ticket-code"></span>
+    <!-- Project 4: HamrahIV -->
+    <article class="project-card page-break" id="hamrahiv">
+      <div class="project-header">
+        <div>
+          <span class="project-num">طرح چهارم</span>
+          <h2>اپلیکیشن بررسی ناسازگاری تزریقات وریدی HamrahIV (همراه وریدی)</h2>
         </div>
-
-        <div class="ticket-route">
-          <div class="route-point">
-            <span class="route-label">مبدا ۱</span>
-            <strong id="txt-route-from"></strong>
-          </div>
-          <div class="route-mid">✨ ━━━ 🚗</div>
-          <div class="route-point">
-            <span class="route-label">مبدا ۲</span>
-            <strong id="txt-route-to"></strong>
-          </div>
-        </div>
-
-        <div class="ticket-divider"></div>
-
-        <div class="ticket-details">
-          <div class="t-row">
-            <span class="t-key">مسافر ویژه:</span>
-            <span class="t-val">شادی ✨</span>
-          </div>
-          <div class="t-row">
-            <span class="t-key">کراش تاییدشده:</span>
-            <span class="t-val" id="sum-crush">—</span>
-          </div>
-          <div class="t-row">
-            <span class="t-key">میزان وایب:</span>
-            <span class="t-val" id="sum-love">—</span>
-          </div>
-          <div class="t-row">
-            <span class="t-key">لوکیشن:</span>
-            <span class="t-val" id="sum-location">—</span>
-          </div>
-          <div class="t-row">
-            <span class="t-key">برنامه دیت:</span>
-            <span class="t-val" id="sum-vibe">—</span>
-          </div>
-          <div class="t-row">
-            <span class="t-key">زمان پیشنهادی:</span>
-            <span class="t-val" id="sum-time">—</span>
-          </div>
-        </div>
-
-        <div class="ticket-footer">
-          <span id="txt-ticket-footer"></span>
-        </div>
+        <span class="badge badge-progress">مرحله پرسشنامه (uMARS)</span>
       </div>
 
-      <div class="share-actions">
-        <button class="btn btn-primary btn-full" id="btn-copy" type="button"></button>
-        <button class="btn btn-accent btn-full" id="btn-share" type="button"></button>
-        <button class="btn btn-ghost btn-full" id="btn-restart" type="button"></button>
+      <table class="meta-table">
+        <tbody>
+          <tr>
+            <th>عنوان رسمی طرح</th>
+            <td>طراحی و ارزیابی نرم‌افزار بررسی ناسازگاری‌های دارویی در تزریقات وریدی</td>
+          </tr>
+          <tr>
+            <th>تیم اجرایی</th>
+            <td>
+              مجری: زهرا طیبی | مجری دوم: دکتر مهدی محمدی | همکار اصلی: سیده صغری طاهر هریکندیی | همکاران دانشجویی: عارف اسدی، اشکان دهقان هراتی، آرمیتا امینی
+            </td>
+          </tr>
+          <tr>
+            <th>وضعیت و شناسنامه</th>
+            <td>در حال اجرا — مرحله ارزیابی و تکمیل پرسشنامه (uMARS) | کد طرح: ۰-۰-۱۰۴-۷۹۹۵ | کد اخلاق: <span class="ltr-inline">IR.ABZUMS.REC.1404.159</span></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p class="project-desc">
+        <strong>بخش‌های طرح (بر اساس پروپوزال مصوب):</strong>
+        اپلیکیشن موبایل آفلاین با پایگاه داده محلی SQLite جهت بررسی سریع ناسازگاری‌های فیزیکوشیمیایی داروهای تزریقی وریدی در تجویز همزمان (Y-site و Bottle administration) بر اساس اقلام دارویی موجود در بازار ایران. این نرم‌افزار شامل صفحه انتخاب همزمان داروها با جستجوی سریع، نمایش رنگی وضعیت سازگاری/ناسازگاری زوج‌های دارویی همراه با جزئیات علمی و پشتیبانی از تم روشن و تیره است و هم‌اکنون در مرحله ارزیابی توسط کادر درمان با ابزار uMARS قرار دارد.
+      </p>
+
+      <div class="gallery gallery-3 gallery-mobile">
+        <figure class="shot">
+          <img src="./Screenshot_20261212_115517_%20.jpg" alt="صفحه انتخاب داروها در همراه وریدی" loading="lazy" />
+          <figcaption>شکل ۴-۱: انتخاب روش تزریق و جستجوی داروها</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="./Screenshot_20261212_115623_%20.jpg" alt="نتیجه بررسی ناسازگاری در همراه وریدی" loading="lazy" />
+          <figcaption>شکل ۴-۲: نمایش رنگی وضعیت ناسازگاری و جزئیات</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="./Screenshot_20261212_115619_%20.jpg" alt="تنظیمات و درباره طرح همراه وریدی" loading="lazy" />
+          <figcaption>شکل ۴-۳: تنظیمات پوسته و مشخصات پایگاه داده</figcaption>
+        </figure>
       </div>
-    </section>
+    </article>
+
+    <footer class="doc-footer">
+      پرونده معرفی طرح‌های فناورانه — عارف اسدی | دانشکده داروسازی دانشگاه علوم پزشکی البرز — هفته پژوهش ۱۴۰۵
+    </footer>
   </main>
 
-  <!-- ================= LIVE EDITOR DRAWER ================= -->
-  <aside id="editor-drawer" class="editor-drawer hidden" aria-label="پنل ویرایش متن‌ها">
-    <div class="editor-header">
-      <div>
-        <h3>✏️ پنل ویرایش متن‌ها</h3>
-        <small>هر چی عوض کنی همون لحظه روی سایت می‌بینی</small>
-      </div>
-      <button id="close-editor-btn" class="icon-close" type="button" aria-label="بستن">✕</button>
-    </div>
+  <!-- Image Lightbox Modal -->
+  <div id="lightbox" class="lightbox no-print" aria-hidden="true">
+    <button id="lightboxClose" class="lightbox-close" type="button" aria-label="بستن">×</button>
+    <img id="lightboxImg" src="" alt="" />
+    <p id="lightboxCaption"></p>
+  </div>
 
-    <div class="editor-step-jump">
-      <span>پرش به مرحله:</span>
-      <div class="jump-pills" id="jump-pills">
-        <button type="button" data-jump="0">۱</button>
-        <button type="button" data-jump="1">۲</button>
-        <button type="button" data-jump="2">۳</button>
-        <button type="button" data-jump="3">۴</button>
-        <button type="button" data-jump="4">۵</button>
-        <button type="button" data-jump="5">۶</button>
-        <button type="button" data-jump="6">بلیت</button>
-      </div>
-    </div>
-
-    <div class="editor-body" id="editor-fields"></div>
-
-    <div class="editor-footer">
-      <div class="editor-actions-grid">
-        <button id="ed-copy-file" class="btn btn-primary" type="button">📄 کپی فایل content.js</button>
-        <button id="ed-download-file" class="btn btn-accent" type="button">⬇️ دانلود content.js</button>
-        <button id="ed-copy-link" class="btn btn-secondary" type="button">🔗 کپی لینک با متن جدید</button>
-        <button id="ed-reset" class="btn btn-ghost" type="button">↩️ برگرد به پیش‌فرض</button>
-      </div>
-      <p class="editor-tip">
-        برای دائمی شدن روی آدرس اصلی سایت، دکمه <strong>«کپی فایل content.js»</strong> رو بزن و محتواشو جایگزین فایل <code>content.js</code> توی گیت‌هاب کن. یا مستقیم از <strong>«کپی لینک با متن جدید»</strong> استفاده کن.
-      </p>
-    </div>
-  </aside>
-
-  <script src="content.js"></script>
   <script src="script.js"></script>
 </body>
 </html>
